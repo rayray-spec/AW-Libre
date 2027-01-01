@@ -1,14 +1,19 @@
 # importing the needed library
 import gi
 
-from gi.repository import Gtk, Adw
+from gi.repository import Gtk, Adw, GUdev
 
 #Requirement for the specific versions needed for this program
-gi.require_version('Gtk', '4.0')
-gi.require_version('Adw', '1')
+gi.require_version( 'Gtk', '4.0' )
+gi.require_version( 'Adw', '1' )
+gi.require_version( 'GUdev', '1.0 ')
 
 #making the app
 class alien_GUI ( Adw.Application ):
+
+    #######################################################################################################
+
+    #######################################################################################################
     def do_activate ( app ):
         window = Gtk.ApplicationWindow(application=app)
         window.set_title("AW-Libre")
@@ -112,14 +117,20 @@ class alien_GUI ( Adw.Application ):
         thermals_page = Adw.PreferencesPage()
 
         return thermals_page
+    #############################################################################################
 
+    #############################################################################################
     #Lights page to set the alienfx lighting
     def lights_main ( app ):
 
         lights_page = Adw.PreferencesPage()
 
         return lights_page
-        
+
+
+    #############################################################################################
+
+    ############################################################################################# 
         
 
 alien_GUI(application_id = "aw.libre").run()
